@@ -23,7 +23,9 @@
    Do instead: PCでの作業はPowerShellに貼る1行にまとめて渡す。手順は「どこに貼るか」「Enterを押す」まで書く。
 2. **[2026-12-07] ユーザーのPCはWindowsのノートパソコン1台（PowerShell 5.1）**
    Do instead: git・Node.js・Claude Code・napkin/ponytail/context7/agent-skills は導入済み。キー操作よりマウス操作で案内する。winget はPowerShellを管理者で開いて使う（許可の窓が裏に隠れて止まるため）。
-3. **[2026-12-07] クラウドで ~/.claude に入れたものはセッション終了で消える**
+3. **[2026-12-07] Antigravity CLI（agy）はPCに導入済み。入れ先は %LOCALAPPDATA%\agy\bin**
+   Do instead: 「agyが認識されない」と出たら、この場所をユーザーのPATHに足す1行を渡す。クラウド側は antigravity.google への接続が止められているので入れられない。
+4. **[2026-12-07] クラウドで ~/.claude に入れたものはセッション終了で消える**
    Do instead: 残したい設定やスキルはリポジトリの `.claude/` に入れてコミットする。
 
 ## Project Notes
