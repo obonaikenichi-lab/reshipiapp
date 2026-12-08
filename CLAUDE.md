@@ -8,6 +8,6 @@
 ## Gemini の動かし方
 - この作業場所には Gemini CLI（`gemini` コマンド）が入っている。入っていなければ `npm install -g @google/gemini-cli`。
 - 合言葉（APIキー）は作業場所の設定に保存してあり、通信時に自動で付く。コマンド側にはダミー値を渡す：
-  `GEMINI_API_KEY=dummy gemini -p "作業指示" --yolo`
+  `GEMINI_API_KEY=dummy GEMINI_CLI_TRUST_WORKSPACE=true gemini -p "作業指示" --yolo`
 - 指示は「目的・触るファイル・完成の条件」を具体的に書く。終わったら Claude が中身と動作（Playwright など）を確認し、問題があれば Gemini に直させる。
 - 無料枠で使う。有料の設定や支払い登録には触れない（.claude/napkin.md の指示に従う）。
