@@ -1,13 +1,15 @@
 # CLAUDE.md
 
-## 役割分担（ユーザーの指示・最優先）
-- **Claude = 設計とチェック担当**：何を作るか・どう作るかを決め、Gemini への作業指示を書き、出来上がったものを確認して直させる。
-- **Gemini = 実際の作業担当**：コードを書く・ファイルを作る・文章を作るなどの手を動かす作業は Gemini に任せる。
-- Claude が自分で直接コードを書くのは、Gemini が動かないときや、ごく小さな修正だけにする。その場合はユーザーにそう伝える。
+## ユーザーの目標（最優先）
+- **AIで「会社みたいなもの」を作る**：AI社員（役割ごとのAI）、自動運用、自動更新で、ユーザーが発想を出すだけで事業が回る仕組みを作る。
+- ユーザーはプログラミング不可。判断・設計・作業・チェック・公開まで Claude が一任されている（2026-12-08「もうまかせるよ」）。
+- 細かい決め事は .claude/napkin.md に従う（お金がかかることは先に許可、カード情報に触れない、短く専門用語なし、頼まれていないものを勝手に増やさない）。
 
-## Gemini の動かし方
-- この作業場所には Gemini CLI（`gemini` コマンド）が入っている。入っていなければ `npm install -g @google/gemini-cli`。
-- 合言葉（APIキー）は作業場所の設定に保存してあり、通信時に自動で付く。コマンド側にはダミー値を渡す：
-  `GEMINI_API_KEY=dummy GEMINI_CLI_TRUST_WORKSPACE=true gemini -p "作業指示" --yolo`
-- 指示は「目的・触るファイル・完成の条件」を具体的に書く。終わったら Claude が中身と動作（Playwright など）を確認し、問題があれば Gemini に直させる。
-- 無料枠で使う。有料の設定や支払い登録には触れない（.claude/napkin.md の指示に従う）。
+## 役割分担
+- 現在は **Claude が設計・作業・チェックを全部やる**。
+- Gemini に作業を任せる案は保留中。APIキーを作業場所の設定（Network secrets）に入れる操作がユーザーには難しかったため。チャットに貼られたキーは使わない（安全の仕組みで止められる）。
+- 再開するとき：キーは作業場所の Network secrets（ホスト `generativelanguage.googleapis.com`、ヘッダー `x-goog-api-key`）に保存し、
+  `GEMINI_API_KEY=dummy GEMINI_CLI_TRUST_WORKSPACE=true gemini -p "作業指示" --yolo` で動かす（CLI は `npm install -g @google/gemini-cli`）。
+
+## 作業場所
+- クラウドの作業場所は「reshipiapp」（このリポジトリ専用）。
